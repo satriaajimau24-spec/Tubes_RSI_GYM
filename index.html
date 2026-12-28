@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Gym — Manajemen & Prediksi Analitik (UC-08)</title>
+  <meta name="description" content="Sistem Informasi Manajemen dan Kolaborasi Gym dengan Integrasi Multimedia dan Fitur Prediksi & Forecasting (UC-08 / K-09)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23fff'%3ESG%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM — Modern SaaS Slate & Royal Cobalt
+       Zero external dependencies · Vercel & offline ready
+       ========================================================= */
+    :root, [data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --sidebar-bg: #ffffff;
+      --topbar-bg: #0f172a;
+      --topbar-fg: #f8fafc;
+      --topbar-muted: #94a3b8;
+      --topbar-border: #1e293b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-fg: #ffffff;
+      --accent: #0ea5e9;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --chart-1: #2563eb;
+      --chart-2: #0ea5e9;
+      --chart-3: #10b981;
+      --chart-ci: rgba(14, 165, 233, 0.16);
+      --chart-area: rgba(37, 99, 235, 0.09);
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 48px -12px rgba(15, 23, 42, 0.22);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --surface-hover: #1e293b;
+      --sidebar-bg: #0f172a;
+      --topbar-bg: #060a14;
+      --topbar-fg: #f8fafc;
+      --topbar-muted: #94a3b8;
+      --topbar-border: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-fg: #ffffff;
+      --accent: #38bdf8;
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --chart-1: #60a5fa;
+      --chart-2: #38bdf8;
+      --chart-3: #34d399;
+      --chart-ci: rgba(56, 189, 248, 0.16);
+      --chart-area: rgba(96, 165, 250, 0.12);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* Focus rings */
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Topbar */
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      height: 58px;
+      background: var(--topbar-bg);
+      color: var(--topbar-fg);
+      border-bottom: 1px solid var(--topbar-border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 0 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+    }
+    .brand-text { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.015em; white-space: nowrap; }
+    .brand-sub { font-size: 12px; color: var(--topbar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .topbar-btn, .topbar-select {
+      height: 34px; padding: 0 11px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc; font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .topbar-btn:hover, .topbar-select:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.24); }
+    .topbar-select option { color: #0f172a; background: #fff; }
+    .menu-toggle { display: none; padding: 0 9px; }
+
+    /* Body grid */
+    .workspace { flex: 1; display: flex; min-width: 0; position: relative; }
+    .sidebar {
+      width: 274px; flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 58px; height: calc(100vh - 58px); overflow-y: auto;
+    }
+    .sidebar-backdrop { display: none; }
+    .nav-group-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); padding: 0 10px 8px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%; border: 0; background: transparent;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 10px; border-radius: 9px;
+      color: var(--text-secondary); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .nav-item-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-item-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-badge {
+      font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 6px;
+      background: var(--surface-alt); color: var(--muted);
+      border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .nav-badge.new { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .sidebar-card {
+      margin-top: 20px; padding: 12px; border-radius: var(--radius-md);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .avatar-row { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sidebar-meta { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .sidebar-mobile-role { display: none; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 14px; }
+
+    /* Main Content */
+    .main {
+      flex: 1; min-width: 0;
+      padding: 24px 28px 40px;
+      max-width: 1240px; width: 100%; margin: 0 auto;
+    }
+
+    /* Typography & Page Header */
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 14px; margin-bottom: 20px;
+    }
+    .breadcrumb {
+      font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-bottom: 4px;
+    }
+    .page-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    h1.page-title {
+      margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .page-subtitle { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); max-width: 680px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 36px; padding: 0 14px; border-radius: 9px;
+      font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      cursor: pointer; transition: background 0.14s, border-color 0.14s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary);
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { filter: brightness(0.94); background: var(--success); }
+    .btn-danger-outline { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); background: var(--surface); }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+    .card-pad { padding: 20px; }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .card-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .kpi-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--primary-soft); color: var(--primary); flex-shrink: 0;
+    }
+    .kpi-icon.success { background: var(--success-soft); color: var(--success); }
+    .kpi-icon.warning { background: var(--warning-soft); color: var(--warning); }
+    .kpi-icon.danger { background: var(--danger-soft); color: var(--danger); }
+    .kpi-val-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; white-space: nowrap; }
+    .kpi-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }
+    .kpi-sub { color: var(--muted); }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-primary { background: var(--primary-soft); color: var(--primary); }
+    .pill-success { background: var(--success-soft); color: var(--success); }
+    .pill-warning { background: var(--warning-soft); color: var(--warning); }
+    .pill-danger  { background: var(--danger-soft); color: var(--danger); }
+    .pill-neutral { background: var(--surface-hover); color: var(--muted); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: inline-block; }
+
+    /* Segmented Tabs */
+    .tabs-bar {
+      display: flex; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow-x: auto; margin-bottom: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .tabs-bar::-webkit-scrollbar { height: 4px; }
+    .tabs-bar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .tab-btn {
+      flex: 1 0 auto; border: 0; background: transparent;
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface-hover); }
+    .tab-btn.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    .tab-count {
+      font-size: 11px; padding: 1px 6px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    /* Controls Strip */
+    .controls-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; gap: 14px;
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .field-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px;
+    }
+    .input, .select, .textarea {
+      width: 100%; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 13px; transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .seg-group { display: flex; gap: 6px; }
+    .seg-btn {
+      flex: 1; height: 35px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12.5px; font-weight: 600; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.14s;
+    }
+    .seg-btn:hover { background: var(--surface-hover); }
+    .seg-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    input[type="range"] {
+      width: 100%; accent-color: var(--primary); cursor: pointer; height: 22px; margin-top: 6px;
+    }
+
+    /* Chart Container & Floating Tooltip */
+    .chart-wrap { position: relative; width: 100%; overflow-x: auto; padding: 6px 0; }
+    .svg-chart { width: 100%; min-width: 560px; height: auto; display: block; }
+    .svg-chart text { font-size: 12px; fill: var(--muted); }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    .chart-tooltip {
+      position: fixed; z-index: 80; pointer-events: none;
+      background: var(--topbar-bg); color: #f8fafc;
+      border: 1px solid var(--topbar-border);
+      border-radius: 10px; padding: 10px 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 12px; line-height: 1.5; min-width: 170px;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .chart-tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tt-title { font-weight: 700; font-size: 12.5px; margin-bottom: 4px; color: #fff; }
+    .tt-row { display: flex; justify-content: space-between; gap: 14px; }
+    .tt-key { color: #94a3b8; }
+    .tt-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Metrics strip */
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric-box {
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .metric-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .metric-val { font-size: 20px; font-weight: 800; margin-top: 2px; letter-spacing: -0.02em; }
+    .metric-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left; }
+    thead th {
+      background: var(--surface-alt); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 11px 14px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-alt); }
+    .clickable-row { cursor: pointer; }
+    .text-right { text-align: right; }
+
+    /* Occupancy Grid & Heatmap */
+    .occ-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .occ-card {
+      padding: 16px; border-radius: var(--radius-md);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .progress-track {
+      width: 100%; height: 9px; border-radius: 99px;
+      background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+
+    .heat-strip {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px;
+    }
+    .heat-cell {
+      padding: 12px 10px; border-radius: 10px; border: 1px solid var(--border);
+      text-align: center; background: var(--surface-alt);
+    }
+    .heat-day { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .heat-pct { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .heat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Simulator Layout */
+    .sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: stretch; }
+    .sim-result {
+      padding: 22px; border-radius: var(--radius-md);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .gauge-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    /* Callout Banner */
+    .callout {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+      margin-bottom: 18px;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .toolbar .input { flex: 1; min-width: 200px; }
+    .toolbar .select { width: auto; min-width: 170px; }
+
+    /* Login Split Layout */
+    .login-layout {
+      min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr;
+    }
+    .login-hero {
+      background: linear-gradient(155deg, #0b1120 0%, #0f172a 55%, #1e3a8a 100%);
+      color: #f8fafc; padding: 48px 44px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      position: relative; overflow: hidden;
+    }
+    .login-hero-content { max-width: 460px; z-index: 1; }
+    .login-hero h1 { font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; margin: 18px 0 12px; }
+    .login-hero p { font-size: 14.5px; color: #cbd5e1; margin: 0; line-height: 1.65; }
+    .hero-feature-list { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+    .hero-feature {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .hero-feature-title { font-weight: 700; font-size: 13.5px; color: #fff; }
+    .hero-feature-desc { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .login-panel {
+      background: var(--bg); padding: 36px 32px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .login-box { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .demo-card {
+      padding: 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; text-align: left; transition: border-color 0.14s, background 0.14s, transform 0.1s;
+    }
+    .demo-card:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+
+    /* Media Cards */
+    .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .media-thumb {
+      height: 132px; display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0; position: relative; font-weight: 600; font-size: 13px;
+    }
+    .media-thumb.photo { background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%); color: #fff; }
+    .media-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.52);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+      padding: 22px; animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--surface-hover); }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    .toast-stack {
+      position: fixed; bottom: 18px; right: 18px; z-index: 100;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto; display: flex; align-items: center; gap: 9px;
+      padding: 11px 15px; border-radius: 10px;
+      background: var(--topbar-bg); color: #f8fafc;
+      border: 1px solid var(--topbar-border); box-shadow: var(--shadow-md);
+      font-size: 13px; font-weight: 500; animation: slideUp 0.2s ease-out;
+    }
+    .toast-item.success { background: #065f46; border-color: #059669; }
+    .toast-item.error { background: #991b1b; border-color: #dc2626; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .spacer-top { margin-top: 14px; }
+    .helper-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .empty-state { padding: 34px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+    /* Mini distribution bar */
+    .dist-row { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }
+    .dist-row:last-child { margin-bottom: 0; }
+    .dist-label { width: 132px; font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+    .dist-meta { width: 68px; text-align: right; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-grid { grid-template-columns: 1fr; }
+      .heat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .brand-sub, .desktop-only { display: none !important; }
+      .sidebar {
+        position: fixed; top: 58px; left: 0; z-index: 60;
+        height: calc(100vh - 58px);
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open {
+        display: block; position: fixed; inset: 58px 0 0 0; z-index: 50;
+        background: rgba(15, 23, 42, 0.45);
+      }
+      .sidebar-mobile-role { display: block; }
+      .main { padding: 18px 14px 36px; }
+      .occ-grid, .media-grid, .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+      .login-layout { grid-template-columns: 1fr; }
+      .login-hero { padding: 30px 22px; }
+      .login-hero h1 { font-size: 25px; }
+      .login-panel { padding: 26px 18px; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .heat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1.page-title { font-size: 20px; }
+      .topbar-btn .btn-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+    // =========================================================
+    // ICONS (Clean Lucide-style inline SVGs)
+    // =========================================================
+    const ICONS = {
+      menu: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+      sun: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
+      moon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      refresh: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`,
+      logout: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+      trend: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+      chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      users: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      dumbbell: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/></svg>`,
+      calendar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      video: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+      image: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+      alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      wallet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+      download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+      plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+      play: `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      sliders: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+      x: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      card: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M2 9h20"/></svg>`
+    };
+
+    // =========================================================
+    // DATA MODEL (Synchronized with DPSI Kelompok_9_RSI-.pdf)
+    // =========================================================
+    const INITIAL_STATE = {
+      theme: 'light',
+      session: { role: 'manajer', name: 'Yolan Dwi', label: 'Yolan Dwi (Manajer)', initials: 'YO' },
+      activePage: 'prediksi',
+      mobileNavOpen: false,
+      predTab: 'anggota',
+      forecastModel: 'ets',
+      forecastHorizon: 3,
+      promoBoostPct: 5,
+      churnSearch: '',
+      churnFilter: 'Semua',
+      okupansiWindow: 'Pekan Depan',
+      reportPeriod: 'Semua Data',
+      pelatihTab: 'pelatih',
+      anggotaSearch: '',
+      anggotaFilter: 'Semua',
+      contactedIds: [],
+      sim: { visits: 6, daysLeft: 10, tenureMonths: 3, paket: 'Silver Bulanan' },
+      users: {
+        manajer: { role: 'manajer', user: 'manajer', pass: '123', name: 'Yolan Dwi',      label: 'Yolan Dwi (Manajer)',      initials: 'YO', desc: 'Laporan operasional, forecasting & risiko churn' },
+        admin:   { role: 'admin',   user: 'admin',   pass: '123', name: 'Satria Aji',     label: 'Satria Aji (Admin)',       initials: 'SA', desc: 'Kelola anggota, pelatih, jadwal, media & prediksi' },
+        pelatih: { role: 'pelatih', user: 'pelatih', pass: '123', name: 'Coach Bima',     label: 'Coach Bima (Pelatih)',     initials: 'CB', desc: 'Info anggota & unggah panduan latihan' },
+        anggota: { role: 'anggota', user: 'anggota', pass: '123', name: 'Ororin S.',      label: 'Ororin Sasmita (Anggota)', initials: 'OR', desc: 'Keanggotaan, jadwal, fasilitas & panduan video' }
+      },
+      anggota: [
+        { id: 101, nama: 'Ororin Sasmita C', telepon: '0813-2200-1001', paket: 'Gold Triwulan',    daftar: '2026-12-01', status: 'Aktif',             visits: 16, daysLeft: 62,  tenure: 8,  churnBase: 14, faktor: 'Absensi stabil & rutin mengikuti kelas',      hist6w: [4, 4, 3, 5, 4, 4] },
+        { id: 102, nama: 'Raka Mahendra',    telepon: '0813-2200-1002', paket: 'Silver Bulanan',   daftar: '2026-12-10', status: 'Menunggu Aktivasi', visits: 0,  daysLeft: 30,  tenure: 1,  churnBase: 48, faktor: 'Belum melakukan verifikasi pembayaran awal', hist6w: [0, 0, 0, 0, 0, 0] },
+        { id: 103, nama: 'Dina Larasati',    telepon: '0813-2200-1003', paket: 'Platinum Tahunan', daftar: '2026-11-18', status: 'Aktif',             visits: 19, daysLeft: 325, tenure: 14, churnBase: 9,  faktor: 'Member loyal dengan paket tahunan aktif',     hist6w: [5, 4, 5, 5, 4, 5] },
+        { id: 104, nama: 'Fajar Nugroho',    telepon: '0813-2200-1004', paket: 'Silver Bulanan',   daftar: '2026-10-05', status: 'Kedaluwarsa',       visits: 2,  daysLeft: 0,   tenure: 3,  churnBase: 86, faktor: 'Paket berakhir & frekuensi turun 70%',        hist6w: [4, 3, 1, 1, 0, 0] },
+        { id: 105, nama: 'Budi Santoso',     telepon: '0813-2200-1005', paket: 'Gold Triwulan',    daftar: '2026-11-02', status: 'Aktif',             visits: 4,  daysLeft: 8,   tenure: 4,  churnBase: 71, faktor: 'Sisa paket < 10 hari & kunjungan menurun',    hist6w: [3, 2, 2, 1, 1, 0] },
+        { id: 106, nama: 'Siti Rahma',       telepon: '0813-2200-1006', paket: 'Silver Bulanan',   daftar: '2026-09-14', status: 'Nonaktif',          visits: 1,  daysLeft: 0,   tenure: 2,  churnBase: 78, faktor: 'Akun nonaktif, tidak ada check-in 45 hari',   hist6w: [2, 1, 0, 0, 0, 0] },
+        { id: 107, nama: 'Tegar Pratama',    telepon: '0813-2200-1007', paket: 'Silver Bulanan',   daftar: '2026-12-03', status: 'Aktif',             visits: 7,  daysLeft: 6,   tenure: 2,  churnBase: 54, faktor: 'Sisa paket 6 hari, perlu pengingat renewal',  hist6w: [3, 2, 2, 1, 2, 1] },
+        { id: 108, nama: 'Naila Azzahra',    telepon: '0813-2200-1008', paket: 'Platinum Tahunan', daftar: '2026-06-12', status: 'Aktif',             visits: 14, daysLeft: 165, tenure: 7,  churnBase: 19, faktor: 'Konsisten latihan 3–4x per minggu',           hist6w: [3, 4, 3, 4, 3, 4] }
+      ],
+      pelatih: [
+        { id: 1, nama: 'Coach Bima Pratama', spesialisasi: 'Strength & Conditioning', telepon: '0812-3456-7801' },
+        { id: 2, nama: 'Coach Nadia Putri',  spesialisasi: 'HIIT & Cardio Burn',      telepon: '0812-3456-7802' },
+        { id: 3, nama: 'Coach Ardi Kusuma',  spesialisasi: 'Mobility & Core',         telepon: '0812-3456-7803' }
+      ],
+      paket: [
+        { id: 1, nama: 'Silver Bulanan',   durasi: 1,  harga: 250000,  deskripsi: 'Akses area gym & kelas reguler selama 30 hari' },
+        { id: 2, nama: 'Gold Triwulan',    durasi: 3,  harga: 675000,  deskripsi: 'Akses penuh + 2 sesi konsultasi pelatih (hemat 10%)' },
+        { id: 3, nama: 'Platinum Tahunan', durasi: 12, harga: 2400000, deskripsi: 'Akses VIP, loker pribadi & panduan video eksklusif' }
+      ],
+      jadwal: [
+        { id: 1, kelas: 'Barbell Fundamentals', hari: 'Senin',  mulai: '07:00', selesai: '08:30', pelatih: 'Coach Bima Pratama', kuota: 15, avgFill: 13, predPct: 93 },
+        { id: 2, kelas: 'HIIT Cardio Burn',     hari: 'Senin',  mulai: '17:30', selesai: '18:30', pelatih: 'Coach Nadia Putri',  kuota: 20, avgFill: 19, predPct: 105 },
+        { id: 3, kelas: 'Mobility & Core Flow', hari: 'Selasa', mulai: '08:00', selesai: '09:00', pelatih: 'Coach Ardi Kusuma',  kuota: 18, avgFill: 11, predPct: 64 },
+        { id: 4, kelas: 'Strength Bootcamp',    hari: 'Rabu',   mulai: '18:00', selesai: '19:30', pelatih: 'Coach Bima Pratama', kuota: 20, avgFill: 18, predPct: 95 },
+        { id: 5, kelas: 'Fat Burn Express',     hari: 'Kamis',  mulai: '17:30', selesai: '18:30', pelatih: 'Coach Nadia Putri',  kuota: 19, avgFill: 16, predPct: 89 },
+        { id: 6, kelas: 'Recovery & Stretch',   hari: 'Sabtu',  mulai: '09:00', selesai: '10:00', pelatih: 'Coach Ardi Kusuma',  kuota: 16, avgFill: 8,  predPct: 48 }
+      ],
+      fasilitas: [
+        { id: 1, nama: 'Area Angkat Beban', kondisi: 'Baik',      deskripsi: 'Rak squat, bench press, barbell olimpiade & dumbbell lengkap' },
+        { id: 2, nama: 'Zona Kardio',       kondisi: 'Baik',      deskripsi: 'Treadmill komersial, elliptical & sepeda statis berlayar' },
+        { id: 3, nama: 'Studio Kelas',      kondisi: 'Perawatan', deskripsi: 'Ruang HIIT, yoga & mobility berkapasitas 25 peserta' }
+      ],
+      media: [
+        { id: 1, judul: 'Foto Area Angkat Beban Utama',     jenis: 'gambar', fasilitas: 'Area Angkat Beban', ukuran: '242.2 KB', status: 'Dipublikasikan', waktu: '2026-12-02 09:15', durasi: '' },
+        { id: 2, judul: 'Video Panduan Teknik Squat Aman',  jenis: 'video',  fasilitas: 'Area Angkat Beban', ukuran: '18.4 MB',  status: 'Dipublikasikan', waktu: '2026-12-05 14:20', durasi: '04:12' },
+        { id: 3, judul: 'Foto Zona Kardio & Treadmill',     jenis: 'gambar', fasilitas: 'Zona Kardio',       ukuran: '310.5 KB', status: 'Dipublikasikan', waktu: '2026-12-08 11:05', durasi: '' },
+        { id: 4, judul: 'Panduan HIIT untuk Pemula',        jenis: 'video',  fasilitas: 'Studio Kelas',      ukuran: '24.1 MB',  status: 'Tervalidasi',    waktu: '2026-12-12 16:40', durasi: '06:35' }
+      ]
+    };
+
+    let state = structuredClone(INITIAL_STATE);
+    try {
+      const savedTheme = localStorage.getItem('sg_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') state.theme = savedTheme;
+    } catch {}
+    document.documentElement.setAttribute('data-theme', state.theme);
+
+    const HIST_MONTHS = ['Jul 26', 'Agu 26', 'Sep 26', 'Okt 26', 'Nov 26', 'Des 26'];
+    const HIST_ACTIVE = [118, 124, 131, 138, 146, 152];
+    const FUTURE_MONTHS = ['Jan 27', 'Feb 27', 'Mar 27', 'Apr 27', 'Mei 27', 'Jun 27'];
+    const HIST_REV = [
+      { label: 'Okt 26', silver: 14.5, gold: 18.9, platinum: 12.0, actual: true },
+      { label: 'Nov 26', silver: 15.8, gold: 20.3, platinum: 14.4, actual: true },
+      { label: 'Des 26', silver: 16.5, gold: 21.6, platinum: 16.8, actual: true }
+    ];
+
+    const MODEL_META = {
+      ets: {
+        name: 'Holt-Winters (ETS)', short: 'ETS',
+        mape: '4.12%', rmse: '5.8', mae: '4.6', r2: '0.94',
+        note: 'Menangkap tren pertumbuhan serta efek musiman lonjakan anggota baru di awal tahun.',
+        baseIncrements: [16, 8, 11, 7, 10, 13], ciSpread: [6, 9, 12, 15, 18, 21]
+      },
+      arima: {
+        name: 'ARIMA (1,1,1)', short: 'ARIMA',
+        mape: '4.85%', rmse: '6.7', mae: '5.4', r2: '0.91',
+        note: 'Memodelkan pola autokorelasi & rata-rata bergerak dari histori 18 bulan terakhir.',
+        baseIncrements: [12, 9, 8, 9, 8, 10], ciSpread: [8, 11, 15, 18, 22, 26]
+      },
+      linear: {
+        name: 'Regresi Linear', short: 'Linear',
+        mape: '6.34%', rmse: '8.9', mae: '7.1', r2: '0.87',
+        note: 'Baseline garis lurus (+7,1 anggota/bulan) tanpa komponen musiman.',
+        baseIncrements: [7, 7, 7, 7, 7, 7], ciSpread: [10, 12, 14, 16, 18, 20]
+      }
+    };
+
+    // =========================================================
+    // HELPERS & FORECAST MATH
+    // =========================================================
+    const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const fmtRp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+    function computeForecast() {
+      const m = MODEL_META[state.forecastModel];
+      const boost = 1 + (state.promoBoostPct / 100);
+      let prev = HIST_ACTIVE[HIST_ACTIVE.length - 1];
+      const out = [];
+      for (let i = 0; i < state.forecastHorizon; i++) {
+        const inc = Math.max(1, Math.round(m.baseIncrements[i] * boost));
+        const val = prev + inc;
+        const spread = m.ciSpread[i];
+        out.push({
+          label: FUTURE_MONTHS[i], value: val, delta: inc,
+          momPct: ((inc / prev) * 100).toFixed(1),
+          lower: Math.max(100, val - spread), upper: val + spread
+        });
+        prev = val;
+      }
+      return out;
+    }
+
+    function computeRevenueForecast() {
+      const fc = computeForecast();
+      const boost = 1 + (state.promoBoostPct / 100);
+      const base = HIST_REV[HIST_REV.length - 1];
+      const items = [...HIST_REV];
+      fc.slice(0, Math.min(3, fc.length)).forEach((pt, idx) => {
+        const ratio = pt.value / HIST_ACTIVE[HIST_ACTIVE.length - 1];
+        items.push({
+          label: pt.label,
+          silver: +(base.silver * ratio * (0.98 + idx * 0.01)).toFixed(1),
+          gold: +(base.gold * ratio * (1.01 + (boost - 1) * 0.35)).toFixed(1),
+          platinum: +(base.platinum * ratio * (1.03 + (boost - 1) * 0.45)).toFixed(1),
+          actual: false
+        });
+      });
+      return items;
+    }
+
+    function computeSimChurn() {
+      const { visits, daysLeft, tenureMonths, paket } = state.sim;
+      let score = 52 - visits * 2.3;
+      if (daysLeft <= 7) score += 26;
+      else if (daysLeft <= 14) score += 14;
+      else if (daysLeft <= 30) score += 4;
+      else score -= 14;
+      score -= Math.min(tenureMonths, 12) * 1.9;
+      if (paket === 'Platinum Tahunan') score -= 16;
+      else if (paket === 'Gold Triwulan') score -= 7;
+      else score += 6;
+      const pct = Math.max(4, Math.min(97, Math.round(score)));
+      if (pct >= 65) return { pct, level: 'Tinggi', color: 'var(--danger)', rec: 'Segera kirim voucher perpanjangan 15% dan tawarkan 1 sesi konsultasi pelatih gratis.' };
+      if (pct >= 35) return { pct, level: 'Sedang', color: 'var(--warning)', rec: 'Kirim pengingat masa aktif via WhatsApp dan rekomendasikan kelas populer minggu ini.' };
+      return { pct, level: 'Rendah', color: 'var(--success)', rec: 'Anggota aktif dan loyal. Pertahankan engagement dengan tantangan bulanan & video panduan.' };
+    }
+
+    function riskPill(pct) {
+      if (pct >= 65) return `<span class="pill pill-danger"><span class="dot"></span>Tinggi · ${pct}%</span>`;
+      if (pct >= 35) return `<span class="pill pill-warning"><span class="dot"></span>Sedang · ${pct}%</span>`;
+      return `<span class="pill pill-success"><span class="dot"></span>Rendah · ${pct}%</span>`;
+    }
+
+    function statusPill(st) {
+      if (st === 'Aktif' || st === 'Dipublikasikan' || st === 'Baik') return `<span class="pill pill-success"><span class="dot"></span>${esc(st)}</span>`;
+      if (st === 'Menunggu Aktivasi' || st === 'Tervalidasi' || st === 'Perawatan') return `<span class="pill pill-warning"><span class="dot"></span>${esc(st)}</span>`;
+      if (st === 'Kedaluwarsa' || st === 'Ditolak' || st === 'Rusak') return `<span class="pill pill-danger"><span class="dot"></span>${esc(st)}</span>`;
+      return `<span class="pill pill-neutral"><span class="dot"></span>${esc(st)}</span>`;
+    }
+
+    function getNavItems(role) {
+      if (role === 'manajer') return [
+        { id: 'prediksi', label: 'Prediksi & Forecast',    badge: 'UC-08', isNew: true, icon: 'trend' },
+        { id: 'laporan',  label: 'Laporan Operasional',    badge: 'UC-06', icon: 'chart' }
+      ];
+      if (role === 'admin') return [
+        { id: 'prediksi', label: 'Prediksi & Forecast',    badge: 'UC-08', isNew: true, icon: 'trend' },
+        { id: 'anggota',  label: 'Kelola Anggota',         badge: 'UC-02', icon: 'users' },
+        { id: 'pelatih',  label: 'Pelatih & Paket',        badge: 'UC-03', icon: 'dumbbell' },
+        { id: 'jadwal',   label: 'Kelola Jadwal',          badge: 'UC-04', icon: 'calendar' },
+        { id: 'media',    label: 'Multimedia & Fasilitas', badge: 'UC-05', icon: 'video' }
+      ];
+      if (role === 'pelatih') return [
+        { id: 'info-anggota', label: 'Informasi Anggota', badge: 'UC-07', icon: 'users' },
+        { id: 'jadwal-view',  label: 'Jadwal Kelas',      badge: 'UC-07', icon: 'calendar' },
+        { id: 'media',        label: 'Panduan Latihan',   badge: 'UC-05', icon: 'video' }
+      ];
+      return [
+        { id: 'info-saya',      label: 'Keanggotaan Saya',  badge: 'UC-07', icon: 'card' },
+        { id: 'jadwal-view',    label: 'Jadwal Latihan',    badge: 'UC-07', icon: 'calendar' },
+        { id: 'fasilitas-view', label: 'Fasilitas & Video', badge: 'UC-07', icon: 'video' }
+      ];
+    }
+
+    // =========================================================
+    // TOOLTIP, MODAL, TOAST
+    // =========================================================
+    const ttEl = () => document.getElementById('chart-tooltip');
+    function showTip(evt, title, rows) {
+      const el = ttEl();
+      if (!el) return;
+      el.innerHTML = `<div class="tt-title">${title}</div>` + rows.map(r => `<div class="tt-row"><span class="tt-key">${r[0]}</span><span class="tt-val" style="${r[2] ? 'color:' + r[2] : ''}">${r[1]}</span></div>`).join('');
+      el.classList.add('visible');
+      moveTip(evt);
+    }
+    function moveTip(evt) {
+      const el = ttEl();
+      if (!el || !el.classList.contains('visible')) return;
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY - 12;
+      const rect = el.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = window.innerHeight - rect.height - 10;
+      if (y < 10) y = 10;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+    }
+    function hideTip() {
+      const el = ttEl();
+      if (el) el.classList.remove('visible');
+    }
+
+    function openModal(html) {
+      const b = document.getElementById('modal-backdrop');
+      document.getElementById('modal-card').innerHTML = html;
+      b.classList.add('open');
+      b.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      const b = document.getElementById('modal-backdrop');
+      b.classList.remove('open');
+      b.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeModal(); hideTip(); if (state.mobileNavOpen) { state.mobileNavOpen = false; render(); } }
+    });
+
+    function toast(msg, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      const ico = type === 'success' ? ICONS.check : type === 'error' ? ICONS.alert : ICONS.trend;
+      el.innerHTML = `${ico}<span>${esc(msg)}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.22s'; setTimeout(() => el.remove(), 240); }, 2900);
+    }
+
+    // =========================================================
+    // SVG CHARTS (Sparklines, Forecast, Revenue, Gauge)
+    // =========================================================
+    function sparklineSVG(values, color) {
+      const w = 62, h = 26;
+      const min = Math.min(...values), max = Math.max(...values);
+      const pts = values.map((v, i) => {
+        const x = (i / Math.max(1, values.length - 1)) * w;
+        const y = h - 3 - ((v - min) / Math.max(1, max - min)) * (h - 6);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="flex-shrink:0" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+
+    function forecastSVG(fc) {
+      const W = 760, H = 280, padL = 48, padR = 26, padT = 26, padB = 38;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const labels = [...HIST_MONTHS, ...fc.map(p => p.label)];
+      const allV = [...HIST_ACTIVE, ...fc.map(p => p.upper), ...fc.map(p => p.lower)];
+      const minV = Math.floor((Math.min(...allV) - 10) / 10) * 10;
+      const maxV = Math.ceil((Math.max(...allV) + 10) / 10) * 10;
+      const xOf = (i) => padL + (i / Math.max(1, labels.length - 1)) * cw;
+      const yOf = (v) => padT + ((maxV - v) / Math.max(1, maxV - minV)) * ch;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = minV + ((maxV - minV) / 4) * g;
+        const y = yOf(val);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end">${Math.round(val)}</text>`;
+      }
+
+      const lastIdx = HIST_ACTIVE.length - 1;
+      const actPts = HIST_ACTIVE.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
+      const actArea = `${xOf(0)},${yOf(minV)} ${actPts} ${xOf(lastIdx)},${yOf(minV)}`;
+      const fcCoords = [{ i: lastIdx, v: HIST_ACTIVE[lastIdx], u: HIST_ACTIVE[lastIdx], l: HIST_ACTIVE[lastIdx] }]
+        .concat(fc.map((p, k) => ({ i: lastIdx + 1 + k, v: p.value, u: p.upper, l: p.lower })));
+      const fcPts = fcCoords.map(c => `${xOf(c.i)},${yOf(c.v)}`).join(' ');
+      const ciPoly = [...fcCoords.map(c => `${xOf(c.i)},${yOf(c.u)}`), ...[...fcCoords].reverse().map(c => `${xOf(c.i)},${yOf(c.l)}`)].join(' ');
+      const splitX = xOf(lastIdx);
+
+      let points = '';
+      HIST_ACTIVE.forEach((v, i) => {
+        const prev = i > 0 ? HIST_ACTIVE[i - 1] : null;
+        const delta = prev !== null ? `+${v - prev} (${(((v - prev) / prev) * 100).toFixed(1)}%)` : 'Baseline';
+        points += `<circle cx="${xOf(i)}" cy="${yOf(v)}" r="12" fill="transparent" style="cursor:pointer"
+          onmouseenter="showTip(event,'${HIST_MONTHS[i]} · Aktual',[['Anggota Aktif','${v}'],['Perubahan MoM','${delta}','var(--success)']])"
+          onmousemove="moveTip(event)" onmouseleave="hideTip()" />
+          <circle cx="${xOf(i)}" cy="${yOf(v)}" r="4.5" fill="var(--chart-1)" stroke="var(--surface)" stroke-width="2" pointer-events="none"/>`;
+      });
+
+      fc.forEach((p, k) => {
+        const idx = lastIdx + 1 + k;
+        points += `<circle cx="${xOf(idx)}" cy="${yOf(p.value)}" r="14" fill="transparent" style="cursor:pointer"
+          onmouseenter="showTip(event,'${p.label} · Prediksi ${MODEL_META[state.forecastModel].short}',[['Estimasi Aktif','${p.value} anggota','#38bdf8'],['CI 95%','${p.lower} – ${p.upper}'],['Pertumbuhan','+${p.delta} (+${p.momPct}%)','#34d399']])"
+          onmousemove="moveTip(event)" onmouseleave="hideTip()" />
+          <circle cx="${xOf(idx)}" cy="${yOf(p.value)}" r="5" fill="var(--chart-2)" stroke="var(--surface)" stroke-width="2" pointer-events="none"/>
+          <text x="${xOf(idx)}" y="${yOf(p.value) - 11}" text-anchor="middle" style="fill:var(--text);font-weight:700" pointer-events="none">${p.value}</text>`;
+      });
+
+      const xLabels = labels.map((lbl, i) => `<text x="${xOf(i)}" y="${H - 12}" text-anchor="middle" style="${i > lastIdx ? 'fill:var(--text);font-weight:600' : ''}">${lbl}</text>`).join('');
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="svg-chart" role="img" aria-label="Grafik forecasting anggota aktif">
+        ${grid}
+        <polygon points="${actArea}" fill="var(--chart-area)" />
+        <polygon points="${ciPoly}" fill="var(--chart-ci)" />
+        <line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${H - padB}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-opacity="0.55" />
+        <text x="${splitX - 8}" y="${padT + 11}" text-anchor="end" style="font-weight:600">Data Aktual</text>
+        <text x="${splitX + 8}" y="${padT + 11}" text-anchor="start" style="fill:var(--chart-2);font-weight:700">Prediksi (${MODEL_META[state.forecastModel].short})</text>
+        <polyline points="${actPts}" fill="none" stroke="var(--chart-1)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        <polyline points="${fcPts}" fill="none" stroke="var(--chart-2)" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" />
+        ${points}
+        ${xLabels}
+      </svg>`;
+    }
+
+    function revenueSVG(items) {
+      const W = 760, H = 268, padL = 54, padR = 20, padT = 26, padB = 38;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const totals = items.map(it => +(it.silver + it.gold + it.platinum).toFixed(1));
+      const maxV = Math.ceil((Math.max(...totals) + 10) / 10) * 10;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxV / 4) * g;
+        const y = padT + ch - (val / maxV) * ch;
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end">${Math.round(val)} jt</text>`;
+      }
+
+      const slotW = cw / items.length;
+      const barW = Math.min(58, slotW * 0.56);
+      const bars = items.map((it, i) => {
+        const cx = padL + slotW * i + slotW / 2;
+        const x = cx - barW / 2;
+        const hS = (it.silver / maxV) * ch;
+        const hG = (it.gold / maxV) * ch;
+        const hP = (it.platinum / maxV) * ch;
+        const yS = padT + ch - hS;
+        const yG = yS - hG;
+        const yP = yG - hP;
+        const op = it.actual ? '1' : '0.8';
+        const tag = it.actual ? 'Aktual' : 'Prediksi';
+        return `<g style="cursor:pointer"
+          onmouseenter="showTip(event,'${it.label} · ${tag}',[['Total Omzet','Rp ${totals[i]} jt','#38bdf8'],['Silver Bulanan','Rp ${it.silver} jt'],['Gold Triwulan','Rp ${it.gold} jt'],['Platinum Tahunan','Rp ${it.platinum} jt']])"
+          onmousemove="moveTip(event)" onmouseleave="hideTip()">
+          <rect x="${x}" y="${yS}" width="${barW}" height="${hS}" fill="var(--chart-1)" fill-opacity="${op}" rx="2"/>
+          <rect x="${x}" y="${yG}" width="${barW}" height="${hG}" fill="var(--chart-2)" fill-opacity="${op}" rx="2"/>
+          <rect x="${x}" y="${yP}" width="${barW}" height="${hP}" fill="var(--chart-3)" fill-opacity="${op}" rx="3"/>
+          <text x="${cx}" y="${yP - 8}" text-anchor="middle" style="fill:var(--text);font-weight:700">${totals[i]} jt</text>
+          <text x="${cx}" y="${H - 12}" text-anchor="middle" style="${!it.actual ? 'fill:var(--text);font-weight:700' : ''}">${it.label}${!it.actual ? '*' : ''}</text>
+        </g>`;
+      }).join('');
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="svg-chart" role="img" aria-label="Grafik prediksi pendapatan paket">${grid}${bars}</svg>`;
+    }
+
+    function gaugeSVG(pct, color) {
+      const r = 74, circ = Math.PI * r;
+      const offset = circ * (1 - pct / 100);
+      return `<svg width="196" height="114" viewBox="0 0 196 114" aria-label="Skor risiko churn ${pct}%">
+        <path d="M 24 98 A 74 74 0 0 1 172 98" fill="none" stroke="var(--border)" stroke-width="16" stroke-linecap="round"/>
+        <path d="M 24 98 A 74 74 0 0 1 172 98" fill="none" stroke="${color}" stroke-width="16" stroke-linecap="round"
+          stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" style="transition:stroke-dashoffset 0.25s ease, stroke 0.2s"/>
+        <text x="98" y="84" text-anchor="middle" style="font-size:32px;font-weight:800;fill:var(--text);font-variant-numeric:tabular-nums">${pct}%</text>
+        <text x="98" y="106" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--muted)">Probabilitas Churn</text>
+      </svg>`;
+    }
+
+    // =========================================================
+    // PAGE RENDERERS
+    // =========================================================
+    function renderLogin() {
+      const demo = Object.values(state.users).map(u => `
+        <button class="demo-card" onclick="loginAs('${u.role}')">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%">
+            <span style="font-weight:700;font-size:13px">${esc(u.name)}</span>
+            <span class="pill pill-primary" style="font-size:10.5px;padding:2px 7px;text-transform:uppercase">${u.role}</span>
+          </div>
+          <span style="font-size:12px;color:var(--muted);line-height:1.35">${esc(u.desc)}</span>
+          <span class="mono" style="font-size:11px;color:var(--muted)">user: ${u.user} · pass: ${u.pass}</span>
+        </button>`).join('');
+
+      return `
+        <div class="login-layout">
+          <section class="login-hero">
+            <div style="display:flex;align-items:center;gap:10px;z-index:1">
+              <div class="brand-mark">SG</div>
+              <span style="font-weight:800;font-size:16px">Sistem Gym</span>
+              <span style="font-size:11.5px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,0.12);color:#e2e8f0">DPSI Kelompok 9</span>
+            </div>
+            <div class="login-hero-content">
+              <h1>Manajemen Gym Cerdas dengan Analitik Prediktif</h1>
+              <p>Prototipe Sistem Informasi Manajemen & Kolaborasi Gym yang diperbarui dengan modul <strong>UC-08 Prediksi & Forecasting</strong> untuk Tugas Week #14.</p>
+              <div class="hero-feature-list">
+                <div class="hero-feature">
+                  <div style="color:#38bdf8;margin-top:2px">${ICONS.trend}</div>
+                  <div>
+                    <div class="hero-feature-title">Forecasting Anggota & Pendapatan</div>
+                    <div class="hero-feature-desc">Pilih model Holt-Winters ETS, ARIMA, atau Linear dengan confidence interval 95%.</div>
+                  </div>
+                </div>
+                <div class="hero-feature">
+                  <div style="color:#34d399;margin-top:2px">${ICONS.alert}</div>
+                  <div>
+                    <div class="hero-feature-title">Deteksi Risiko Churn & Simulator What-If</div>
+                    <div class="hero-feature-desc">Identifikasi anggota berisiko tidak perpanjang dan uji skenario retensi secara live.</div>
+                  </div>
+                </div>
+                <div class="hero-feature">
+                  <div style="color:#fbbf24;margin-top:2px">${ICONS.calendar}</div>
+                  <div>
+                    <div class="hero-feature-title">Prediksi Okupansi & RBAC Lengkap</div>
+                    <div class="hero-feature-desc">Estimasi kepadatan kelas beserta modul UC-01 s/d UC-07 untuk 4 peran aktor.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#94a3b8;z-index:1">Satria Aji Maulana · Yolan Dwi Andhika · Ororin Sasmita C</div>
+          </section>
+
+          <section class="login-panel">
+            <div class="login-box">
+              <div>
+                <h2 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em">Masuk ke Dashboard</h2>
+                <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">Form Autentikasi (UC-01) — Gunakan akun demo di bawah untuk uji cepat.</p>
+              </div>
+              <form class="card card-pad" onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:12px">
+                <div>
+                  <label class="field-label" for="login-user">Username</label>
+                  <input id="login-user" class="input" type="text" value="manajer" placeholder="manajer / admin / pelatih / anggota" required />
+                </div>
+                <div>
+                  <label class="field-label" for="login-pass">Kata Sandi</label>
+                  <input id="login-pass" class="input" type="password" value="123" placeholder="Masukkan kata sandi" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;height:40px;margin-top:4px">Masuk ke Sistem</button>
+              </form>
+
+              <div class="card card-pad">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <span style="font-size:13px;font-weight:700">1-Klik Akun Demo (RBAC)</span>
+                  <span class="pill pill-neutral" style="font-size:11px">4 Peran</span>
+                </div>
+                <div class="demo-grid">${demo}</div>
+              </div>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function buildForecastTabInner() {
+      const m = MODEL_META[state.forecastModel];
+      const fc = computeForecast();
+      const rows = fc.map(p => `
+        <tr>
+          <td style="font-weight:600">${p.label}</td>
+          <td class="tabular" style="font-weight:800;color:var(--primary)">${p.value} anggota</td>
+          <td class="tabular" style="color:var(--success);font-weight:600">+${p.delta} (+${p.momPct}%)</td>
+          <td class="tabular" style="color:var(--muted)">${p.lower} – ${p.upper}</td>
+          <td style="font-size:12px;color:var(--muted)">${m.short} · Promo ${state.promoBoostPct >= 0 ? '+' : ''}${state.promoBoostPct}%</td>
+        </tr>`).join('');
+      return {
+        svg: forecastSVG(fc),
+        metrics: `
+          <div class="metric-box"><div class="metric-label">MAPE (Error %)</div><div class="metric-val tabular">${m.mape}</div><div class="metric-hint">Makin kecil makin akurat</div></div>
+          <div class="metric-box"><div class="metric-label">RMSE</div><div class="metric-val tabular">${m.rmse}</div><div class="metric-hint">Root Mean Squared Error</div></div>
+          <div class="metric-box"><div class="metric-label">MAE</div><div class="metric-val tabular">${m.mae}</div><div class="metric-hint">Mean Absolute Error</div></div>
+          <div class="metric-box"><div class="metric-label">R² Score</div><div class="metric-val tabular" style="color:var(--success)">${m.r2}</div><div class="metric-hint">Kecocokan model</div></div>`,
+        rows,
+        note: m.note
+      };
+    }
+
+    function renderPrediksiKPIs() {
+      const fc = computeForecast();
+      const last = fc[fc.length - 1];
+      const curr = HIST_ACTIVE[HIST_ACTIVE.length - 1];
+      const gPct = (((last.value - curr) / curr) * 100).toFixed(1);
+      const rev = computeRevenueForecast();
+      const currR = +(rev[2].silver + rev[2].gold + rev[2].platinum).toFixed(1);
+      const nextR = +((rev[3] || rev[2]).silver + (rev[3] || rev[2]).gold + (rev[3] || rev[2]).platinum).toFixed(1);
+      const rPct = (((nextR - currR) / currR) * 100).toFixed(1);
+      const highRisk = state.anggota.filter(a => a.churnBase >= 65).length;
+      const avgOcc = Math.round(state.jadwal.reduce((s, j) => s + j.predPct, 0) / state.jadwal.length);
+
+      return `
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Prediksi Anggota (${last.label})</span><span class="kpi-icon">${ICONS.users}</span></div>
+          <div class="kpi-val-row"><span class="kpi-val tabular" style="color:var(--primary)">${last.value}</span>${sparklineSVG([...HIST_ACTIVE.slice(-3), ...fc.map(p => p.value)], 'var(--chart-1)')}</div>
+          <div class="kpi-foot"><span class="pill pill-success">+${gPct}%</span><span class="kpi-sub">vs Des (${curr} aktif)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Estimasi Omzet Jan 27</span><span class="kpi-icon success">${ICONS.wallet}</span></div>
+          <div class="kpi-val-row"><span class="kpi-val tabular">Rp ${nextR} jt</span>${sparklineSVG(rev.slice(0,4).map(x => x.silver + x.gold + x.platinum), 'var(--success)')}</div>
+          <div class="kpi-foot"><span class="pill pill-success">+${rPct}%</span><span class="kpi-sub">vs Des (Rp ${currR} jt)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Risiko Churn Tinggi</span><span class="kpi-icon danger">${ICONS.alert}</span></div>
+          <div class="kpi-val-row"><span class="kpi-val tabular" style="color:var(--danger)">${highRisk} org</span>${sparklineSVG([2, 3, 2, 4, 3, highRisk], 'var(--danger)')}</div>
+          <div class="kpi-foot"><span class="pill pill-danger">Perlu aksi</span><span class="kpi-sub">Probabilitas ≥ 65%</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Rata-rata Okupansi Kelas</span><span class="kpi-icon warning">${ICONS.calendar}</span></div>
+          <div class="kpi-val-row"><span class="kpi-val tabular" style="color:var(--warning)">${avgOcc}%</span>${sparklineSVG(state.jadwal.map(j => j.predPct), 'var(--warning)')}</div>
+          <div class="kpi-foot"><span class="pill pill-warning">Puncak 105%</span><span class="kpi-sub">HIIT Cardio Burn</span></div>
+        </div>`;
+    }
+
+    function renderPrediksi() {
+      const highRisk = state.anggota.filter(a => a.churnBase >= 65).length;
+      const tabs = [
+        { id: 'anggota',    label: 'Forecast Anggota', icon: 'trend' },
+        { id: 'pendapatan', label: 'Pendapatan Paket', icon: 'wallet' },
+        { id: 'churn',      label: 'Risiko Churn',     icon: 'alert', count: highRisk },
+        { id: 'okupansi',   label: 'Okupansi Kelas',   icon: 'calendar' },
+        { id: 'simulator',  label: 'Simulator What-If',icon: 'sliders' }
+      ];
+
+      let body = '';
+      if (state.predTab === 'anggota') {
+        const inner = buildForecastTabInner();
+        body = `
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Forecasting Jumlah Anggota Aktif (Time-Series)</h2>
+                <p id="fc-note" class="card-desc">${inner.note}</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span> Aktual</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-2)"></span> Prediksi + CI 95%</span>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div>
+                <label class="field-label" for="sel-model">Model Forecasting</label>
+                <select id="sel-model" class="select" onchange="setForecastModel(this.value)">
+                  <option value="ets" ${state.forecastModel === 'ets' ? 'selected' : ''}>Holt-Winters (ETS) — Akurasi Terbaik</option>
+                  <option value="arima" ${state.forecastModel === 'arima' ? 'selected' : ''}>ARIMA (1,1,1)</option>
+                  <option value="linear" ${state.forecastModel === 'linear' ? 'selected' : ''}>Regresi Linear</option>
+                </select>
+              </div>
+              <div>
+                <span class="field-label">Horizon Prediksi</span>
+                <div class="seg-group">
+                  ${[1, 3, 6].map(h => `<button class="seg-btn ${state.forecastHorizon === h ? 'active' : ''}" onclick="setHorizon(${h})">${h} Bulan</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="promo-slider">
+                  <span>Skenario Dampak Promo</span>
+                  <span id="promo-readout" class="mono" style="color:var(--primary);font-weight:700">${state.promoBoostPct >= 0 ? '+' : ''}${state.promoBoostPct}%</span>
+                </label>
+                <input id="promo-slider" type="range" min="-10" max="25" step="1" value="${state.promoBoostPct}" oninput="onPromoSlide(this.value)" />
+              </div>
+            </div>
+
+            <div id="fc-chart-wrap" class="chart-wrap">${inner.svg}</div>
+            <div id="fc-metrics" class="metrics-grid">${inner.metrics}</div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Periode</th><th>Prediksi Anggota</th><th>Pertumbuhan MoM</th><th>CI 95%</th><th>Konfigurasi Model</th></tr></thead>
+                <tbody id="fc-table-body">${inner.rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (state.predTab === 'pendapatan') {
+        const items = computeRevenueForecast();
+        const rows = items.map(r => {
+          const tot = +(r.silver + r.gold + r.platinum).toFixed(1);
+          return `<tr>
+            <td style="font-weight:600">${r.label} ${r.actual ? '<span class="pill pill-neutral" style="font-size:11px">Aktual</span>' : '<span class="pill pill-primary" style="font-size:11px">Prediksi</span>'}</td>
+            <td class="tabular">Rp ${r.silver} jt</td>
+            <td class="tabular">Rp ${r.gold} jt</td>
+            <td class="tabular">Rp ${r.platinum} jt</td>
+            <td class="tabular" style="font-weight:800;color:var(--primary)">Rp ${tot} jt</td>
+          </tr>`;
+        }).join('');
+        body = `
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Prediksi Pendapatan per Paket Keanggotaan</h2>
+                <p class="card-desc">Arahkan kursor ke batang grafik untuk melihat rincian. Tanda * menunjukkan estimasi model ${MODEL_META[state.forecastModel].short}.</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-1)"></span> Silver</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-2)"></span> Gold</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-3)"></span> Platinum</span>
+              </div>
+            </div>
+            <div class="chart-wrap">${revenueSVG(items)}</div>
+            <div class="table-wrap spacer-top">
+              <table>
+                <thead><tr><th>Bulan</th><th>Silver Bulanan</th><th>Gold Triwulan</th><th>Platinum Tahunan</th><th>Total Estimasi</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (state.predTab === 'churn') {
+        const filtered = state.anggota.filter(a => {
+          const lvl = a.churnBase >= 65 ? 'Tinggi' : a.churnBase >= 35 ? 'Sedang' : 'Rendah';
+          const okL = state.churnFilter === 'Semua' || lvl === state.churnFilter;
+          const q = state.churnSearch.toLowerCase();
+          return okL && (!q || a.nama.toLowerCase().includes(q) || a.paket.toLowerCase().includes(q));
+        }).sort((a, b) => b.churnBase - a.churnBase);
+
+        const rows = filtered.map(a => {
+          const done = state.contactedIds.includes(a.id);
+          return `<tr class="clickable-row" onclick="showChurnDetail(${a.id})">
+            <td><div style="font-weight:700">${esc(a.nama)}</div><div style="font-size:12px;color:var(--muted)">#${a.id} · ${esc(a.paket)}</div></td>
+            <td class="tabular">${a.visits}x / bln</td>
+            <td class="tabular">${a.daysLeft} hari</td>
+            <td>${riskPill(a.churnBase)}</td>
+            <td style="font-size:12px;color:var(--muted);max-width:220px">${esc(a.faktor)}</td>
+            <td class="text-right" onclick="event.stopPropagation()">
+              ${done ? `<span class="pill pill-success">${ICONS.check}Terkirim</span>` : `<button class="btn btn-sm" onclick="sendPromo(${a.id})">Kirim Promo</button>`}
+            </td>
+          </tr>`;
+        }).join('');
+
+        body = `
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Prediksi Risiko Churn Anggota (Klasifikasi)</h2>
+                <p class="card-desc">Klik baris anggota untuk membuka profil risiko lengkap dan tren kehadiran 6 minggu terakhir.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="setPredTab('simulator')">${ICONS.sliders} Buka Simulator What-If</button>
+            </div>
+            <div class="toolbar">
+              <input id="churn-search" class="input" type="text" value="${esc(state.churnSearch)}" oninput="setChurnSearch(this.value)" placeholder="Cari nama anggota atau paket..." />
+              <select class="select" onchange="setChurnFilter(this.value)">
+                <option value="Semua" ${state.churnFilter === 'Semua' ? 'selected' : ''}>Risiko: Semua</option>
+                <option value="Tinggi" ${state.churnFilter === 'Tinggi' ? 'selected' : ''}>Risiko Tinggi (≥65%)</option>
+                <option value="Sedang" ${state.churnFilter === 'Sedang' ? 'selected' : ''}>Risiko Sedang (35–64%)</option>
+                <option value="Rendah" ${state.churnFilter === 'Rendah' ? 'selected' : ''}>Risiko Rendah (<35%)</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Anggota</th><th>Kunjungan</th><th>Sisa Paket</th><th>Skor Churn</th><th>Faktor Utama</th><th class="text-right">Aksi Retensi</th></tr></thead>
+                <tbody>${rows || `<tr><td colspan="6" class="empty-state">Tidak ada anggota yang cocok dengan filter.</td></tr>`}</tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (state.predTab === 'okupansi') {
+        const mult = state.okupansiWindow === 'Bulan Depan' ? 1.07 : 1.0;
+        const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const heat = days.map(d => {
+          const list = state.jadwal.filter(j => j.hari === d);
+          if (!list.length) return `<div class="heat-cell"><div class="heat-day">${d}</div><div class="heat-pct" style="color:var(--muted)">—</div><div class="heat-sub">Tidak ada kelas</div></div>`;
+          const avg = Math.min(120, Math.round((list.reduce((s, x) => s + x.predPct, 0) / list.length) * mult));
+          const bg = avg >= 95 ? 'var(--danger-soft)' : avg >= 75 ? 'var(--warning-soft)' : 'var(--success-soft)';
+          const col = avg >= 95 ? 'var(--danger)' : avg >= 75 ? 'var(--warning)' : 'var(--success)';
+          return `<div class="heat-cell" style="background:${bg}"><div class="heat-day">${d}</div><div class="heat-pct tabular" style="color:${col}">${avg}%</div><div class="heat-sub">${list.length} kelas</div></div>`;
+        }).join('');
+
+        const cards = state.jadwal.map(j => {
+          const pct = Math.min(120, Math.round(j.predPct * mult));
+          const est = Math.round((pct / 100) * j.kuota);
+          const col = pct >= 95 ? 'var(--danger)' : pct >= 75 ? 'var(--warning)' : 'var(--success)';
+          const rec = pct >= 100 ? 'Overcapacity — tambah sesi paralel atau naikkan kuota kelas.'
+            : pct >= 90 ? 'Hampir penuh — aktifkan fitur waitlist untuk anggota.'
+            : pct < 60 ? 'Okupansi rendah — promosikan kelas di halaman beranda anggota.'
+            : 'Kapasitas kelas berada pada rentang optimal.';
+          return `<div class="occ-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div><div style="font-weight:700;font-size:14px">${esc(j.kelas)}</div><div style="font-size:12px;color:var(--muted)">${j.hari}, ${j.mulai}–${j.selesai} · ${esc(j.pelatih)}</div></div>
+              <span class="tabular" style="font-weight:800;font-size:15px;color:${col}">${pct}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, pct)}%;background:${col}"></div></div>
+            <div class="helper-row"><span>Estimasi: <strong style="color:var(--text)">${est} / ${j.kuota}</strong> peserta</span><span>Historis avg: ${j.avgFill}</span></div>
+            <div style="font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--border)">${rec}</div>
+          </div>`;
+        }).join('');
+
+        body = `
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Prediksi Okupansi Kelas & Heatmap Harian</h2>
+                <p class="card-desc">Estimasi kepadatan sesi latihan berdasarkan tren reservasi historis tabel <span class="mono">jadwal_latihan</span>.</p>
+              </div>
+              <select class="select" style="width:auto" onchange="setOkupansiWindow(this.value)">
+                <option value="Pekan Depan" ${state.okupansiWindow === 'Pekan Depan' ? 'selected' : ''}>Pekan Depan</option>
+                <option value="Bulan Depan" ${state.okupansiWindow === 'Bulan Depan' ? 'selected' : ''}>Bulan Depan (+7% tren)</option>
+              </select>
+            </div>
+            <div class="heat-strip">${heat}</div>
+            <div class="occ-grid">${cards}</div>
+          </div>`;
+      } else {
+        const res = computeSimChurn();
+        body = `
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Simulator Prediksi Churn Interaktif (What-If)</h2>
+                <p class="card-desc">Geser parameter perilaku anggota untuk melihat perubahan probabilitas churn & rekomendasi retensi secara real-time tanpa jeda.</p>
+              </div>
+            </div>
+            <div class="sim-grid">
+              <div style="display:flex;flex-direction:column;gap:18px;justify-content:center">
+                <div>
+                  <label class="field-label" for="sim-visits"><span>Frekuensi Kunjungan / Bulan</span><strong id="sim-visits-val" class="mono" style="color:var(--primary)">${state.sim.visits}x / bulan</strong></label>
+                  <input id="sim-visits" type="range" min="0" max="24" value="${state.sim.visits}" oninput="onSimSlide('visits', this.value)" />
+                </div>
+                <div>
+                  <label class="field-label" for="sim-days"><span>Sisa Masa Aktif Paket</span><strong id="sim-days-val" class="mono" style="color:var(--primary)">${state.sim.daysLeft} hari</strong></label>
+                  <input id="sim-days" type="range" min="0" max="90" value="${state.sim.daysLeft}" oninput="onSimSlide('daysLeft', this.value)" />
+                </div>
+                <div>
+                  <label class="field-label" for="sim-tenure"><span>Lama Berlangganan (Tenure)</span><strong id="sim-tenure-val" class="mono" style="color:var(--primary)">${state.sim.tenureMonths} bulan</strong></label>
+                  <input id="sim-tenure" type="range" min="1" max="24" value="${state.sim.tenureMonths}" oninput="onSimSlide('tenureMonths', this.value)" />
+                </div>
+                <div>
+                  <label class="field-label" for="sim-paket">Jenis Paket Keanggotaan</label>
+                  <select id="sim-paket" class="select" onchange="onSimSlide('paket', this.value)">
+                    <option value="Silver Bulanan" ${state.sim.paket === 'Silver Bulanan' ? 'selected' : ''}>Silver Bulanan</option>
+                    <option value="Gold Triwulan" ${state.sim.paket === 'Gold Triwulan' ? 'selected' : ''}>Gold Triwulan</option>
+                    <option value="Platinum Tahunan" ${state.sim.paket === 'Platinum Tahunan' ? 'selected' : ''}>Platinum Tahunan</option>
+                  </select>
+                </div>
+              </div>
+              <div id="sim-result-box" class="sim-result">${buildSimResultInner(res)}</div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span>Analitik</span><span>/</span><span style="color:var(--text);font-weight:600">Prediksi & Forecasting</span></div>
+            <div class="page-title-row">
+              <h1 class="page-title">Prediksi & Forecasting</h1>
+              <span class="pill pill-primary">Update Week #14 · UC-08</span>
+            </div>
+            <p class="page-subtitle">UC-08 / K-09 — Modul Predictive Analytics untuk memproyeksikan pertumbuhan anggota aktif, omzet paket, risiko churn, dan okupansi kelas.</p>
+          </div>
+          <button class="btn" onclick="showExportModal()">${ICONS.download} Export Ringkasan</button>
+        </div>
+
+        <div id="pred-kpis" class="kpi-grid">${renderPrediksiKPIs()}</div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Tab prediksi">
+          ${tabs.map(t => `<button role="tab" aria-selected="${state.predTab === t.id}" class="tab-btn ${state.predTab === t.id ? 'active' : ''}" onclick="setPredTab('${t.id}')">
+            ${ICONS[t.icon]}<span>${t.label}</span>${t.count !== undefined ? `<span class="tab-count">${t.count}</span>` : ''}
+          </button>`).join('')}
+        </div>
+
+        ${body}`;
+    }
+
+    function buildSimResultInner(res) {
+      return `
+        <div class="gauge-wrap">
+          ${gaugeSVG(res.pct, res.color)}
+          <div style="margin-top:8px">${riskPill(res.pct)}</div>
+        </div>
+        <div style="padding:14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px">Rekomendasi Tindak Lanjut</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.55">${res.rec}</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="toast('Skenario simulasi disimpan ke log evaluasi (demo).','success')">Simpan Skenario Prediksi</button>`;
+    }
+
+    function renderLaporan() {
+      const counts = {
+        Aktif: state.anggota.filter(a => a.status === 'Aktif').length,
+        'Menunggu Aktivasi': state.anggota.filter(a => a.status === 'Menunggu Aktivasi').length,
+        Kedaluwarsa: state.anggota.filter(a => a.status === 'Kedaluwarsa').length,
+        Nonaktif: state.anggota.filter(a => a.status === 'Nonaktif').length
+      };
+      const total = state.anggota.length;
+      const cap = state.jadwal.reduce((s, j) => s + j.kuota, 0);
+      const colors = { Aktif: 'var(--success)', 'Menunggu Aktivasi': 'var(--warning)', Kedaluwarsa: 'var(--danger)', Nonaktif: 'var(--muted)' };
+
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Laporan Operasional</span></div>
+            <h1 class="page-title">Laporan Operasional Gym</h1>
+            <p class="page-subtitle">UC-06 / FR-04 (K-08) — Agregasi status keanggotaan, paket layanan, dan kapasitas jadwal latihan.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:var(--primary)">Pembaruan Week #14: Fitur Prediksi Aktif</div>
+            <div style="font-size:12.5px;color:var(--muted)">Lihat proyeksi anggota, omzet bulanan, dan daftar risiko churn pada modul UC-08.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('prediksi')">Buka Prediksi (UC-08) →</button>
+        </div>
+        <div class="card card-pad" style="margin-bottom:16px">
+          <div class="toolbar" style="margin-bottom:0">
+            <span style="font-size:13px;font-weight:600;color:var(--muted)">Periode Laporan:</span>
+            <select class="select" onchange="state.reportPeriod=this.value">
+              <option ${state.reportPeriod === 'Semua Data' ? 'selected' : ''}>Semua Data</option>
+              <option ${state.reportPeriod === 'Desember 2026' ? 'selected' : ''}>Desember 2026</option>
+              <option ${state.reportPeriod === 'Triwulan IV 2026' ? 'selected' : ''}>Triwulan IV 2026</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="toast('Laporan periode ' + state.reportPeriod + ' ditampilkan.','info')">Tampilkan</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="kpi-card"><div class="kpi-label">Anggota Aktif</div><div class="kpi-val tabular" style="color:var(--success)">${counts.Aktif}</div><div class="kpi-sub">Dari ${total} anggota terdaftar</div></div>
+          <div class="kpi-card"><div class="kpi-label">Anggota Kedaluwarsa</div><div class="kpi-val tabular" style="color:var(--danger)">${counts.Kedaluwarsa}</div><div class="kpi-sub">Menunggu aktivasi: ${counts['Menunggu Aktivasi']}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Jadwal Pekan Ini</div><div class="kpi-val tabular" style="color:var(--primary)">${state.jadwal.length} Kelas</div><div class="kpi-sub">Total kapasitas: ${cap} peserta</div></div>
+        </div>
+        <div class="card card-pad">
+          <h2 class="card-title" style="margin-bottom:16px">Distribusi Status Keanggotaan</h2>
+          ${Object.entries(counts).map(([k, v]) => {
+            const p = Math.round((v / total) * 100);
+            return `<div class="dist-row"><span class="dist-label">${k}</span><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:${p}%;background:${colors[k]}"></div></div><span class="dist-meta tabular">${v} (${p}%)</span></div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function renderAnggota() {
+      const q = state.anggotaSearch.toLowerCase();
+      const rows = state.anggota.filter(a => (state.anggotaFilter === 'Semua' || a.status === state.anggotaFilter) && (!q || a.nama.toLowerCase().includes(q) || String(a.id).includes(q) || a.telepon.includes(q))).map(a => `
+        <tr>
+          <td class="mono" style="color:var(--muted)">#${a.id}</td>
+          <td><div style="font-weight:700">${esc(a.nama)}</div><div style="font-size:12px;color:var(--muted)">${esc(a.telepon)} · Daftar ${a.daftar}</div></td>
+          <td>${esc(a.paket)}</td>
+          <td>${statusPill(a.status)}</td>
+          <td>${riskPill(a.churnBase)}</td>
+          <td class="text-right">
+            <div style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+              ${a.status === 'Menunggu Aktivasi' ? `<button class="btn btn-sm btn-success" onclick="changeStatus(${a.id},'Aktif')">Verifikasi</button>` : ''}
+              ${a.status === 'Aktif' ? `<button class="btn btn-sm" onclick="changeStatus(${a.id},'Kedaluwarsa')">Kedaluwarsa</button>` : ''}
+              ${(a.status === 'Kedaluwarsa' || a.status === 'Nonaktif') ? `<button class="btn btn-sm btn-primary" onclick="changeStatus(${a.id},'Aktif')">Perpanjang</button>` : ''}
+              <button class="btn btn-sm btn-danger-outline" onclick="confirmDeleteAnggota(${a.id})">Hapus</button>
+            </div>
+          </td>
+        </tr>`).join('');
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Kelola Anggota</span></div>
+            <h1 class="page-title">Kelola Data Anggota</h1>
+            <p class="page-subtitle">UC-02 / FR-01 (K-02) — Manajemen identitas anggota, status keanggotaan & indikator risiko churn.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddAnggotaModal()">${ICONS.plus} Tambah Anggota</button>
+        </div>
+        <div class="card card-pad">
+          <div class="toolbar">
+            <input id="anggota-search" class="input" value="${esc(state.anggotaSearch)}" oninput="state.anggotaSearch=this.value;render()" placeholder="Cari nama, ID, atau nomor telepon..." />
+            <select class="select" onchange="state.anggotaFilter=this.value;render()">
+              <option value="Semua" ${state.anggotaFilter === 'Semua' ? 'selected' : ''}>Status: Semua</option>
+              <option value="Aktif" ${state.anggotaFilter === 'Aktif' ? 'selected' : ''}>Aktif</option>
+              <option value="Menunggu Aktivasi" ${state.anggotaFilter === 'Menunggu Aktivasi' ? 'selected' : ''}>Menunggu Aktivasi</option>
+              <option value="Kedaluwarsa" ${state.anggotaFilter === 'Kedaluwarsa' ? 'selected' : ''}>Kedaluwarsa</option>
+              <option value="Nonaktif" ${state.anggotaFilter === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nama Anggota</th><th>Paket</th><th>Status</th><th>Prediksi Churn</th><th class="text-right">Aksi</th></tr></thead>
+              <tbody>${rows || `<tr><td colspan="6" class="empty-state">Tidak ada anggota ditemukan.</td></tr>`}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderPelatih() {
+      const table = state.pelatihTab === 'pelatih'
+        ? `<table><thead><tr><th>ID</th><th>Nama Pelatih</th><th>Spesialisasi</th><th>No. Telepon</th><th class="text-right">Aksi</th></tr></thead><tbody>
+            ${state.pelatih.map(p => `<tr><td class="mono" style="color:var(--muted)">#${p.id}</td><td style="font-weight:700">${esc(p.nama)}</td><td><span class="pill pill-primary">${esc(p.spesialisasi)}</span></td><td class="mono">${esc(p.telepon)}</td><td class="text-right"><button class="btn btn-sm btn-danger-outline" onclick="deletePelatih(${p.id})">Hapus</button></td></tr>`).join('')}
+          </tbody></table>`
+        : `<table><thead><tr><th>ID</th><th>Nama Paket</th><th>Durasi</th><th>Harga</th><th>Deskripsi</th></tr></thead><tbody>
+            ${state.paket.map(p => `<tr><td class="mono" style="color:var(--muted)">#${p.id}</td><td style="font-weight:700">${esc(p.nama)}</td><td>${p.durasi} bulan</td><td class="tabular" style="font-weight:700;color:var(--primary)">${fmtRp(p.harga)}</td><td style="color:var(--muted)">${esc(p.deskripsi)}</td></tr>`).join('')}
+          </tbody></table>`;
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Pelatih & Paket</span></div>
+            <h1 class="page-title">Pelatih & Paket Keanggotaan</h1>
+            <p class="page-subtitle">UC-03 / FR-02 (K-03, K-04) — Kelola instruktur gym dan paket layanan dengan proteksi relasi jadwal.</p>
+          </div>
+          ${state.pelatihTab === 'pelatih' ? `<button class="btn btn-primary" onclick="showAddPelatihModal()">${ICONS.plus} Tambah Pelatih</button>` : ''}
+        </div>
+        <div class="tabs-bar" style="max-width:380px">
+          <button class="tab-btn ${state.pelatihTab === 'pelatih' ? 'active' : ''}" onclick="state.pelatihTab='pelatih';render()">Pelatih <span class="tab-count">${state.pelatih.length}</span></button>
+          <button class="tab-btn ${state.pelatihTab === 'paket' ? 'active' : ''}" onclick="state.pelatihTab='paket';render()">Paket <span class="tab-count">${state.paket.length}</span></button>
+        </div>
+        <div class="table-wrap">${table}</div>`;
+    }
+
+    function renderJadwal(readonly = false) {
+      const form = readonly ? '' : `
+        <form class="card card-pad" onsubmit="handleAddJadwal(event)" style="margin-bottom:18px">
+          <h2 class="card-title" style="margin-bottom:12px">Tambah Jadwal Latihan Baru (Validasi Anti-Bentrok)</h2>
+          <div class="form-grid-3">
+            <input id="j-kelas" class="input" required placeholder="Nama kelas (mis. Core Power)" />
+            <select id="j-hari" class="select">${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(d => `<option>${d}</option>`).join('')}</select>
+            <select id="j-pelatih" class="select">${state.pelatih.map(p => `<option>${esc(p.nama)}</option>`).join('')}</select>
+            <input id="j-mulai" class="input" type="time" value="07:30" required />
+            <input id="j-selesai" class="input" type="time" value="08:30" required />
+            <input id="j-kuota" class="input" type="number" min="5" max="40" value="15" required />
+          </div>
+          <button type="submit" class="btn btn-primary spacer-top">${ICONS.plus} Simpan Jadwal</button>
+        </form>`;
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Jadwal Latihan</span></div>
+            <h1 class="page-title">${readonly ? 'Jadwal Latihan' : 'Kelola Jadwal Latihan'}</h1>
+            <p class="page-subtitle">${readonly ? 'UC-07 — Daftar kelas aktif & estimasi tingkat keterisian.' : 'UC-04 / FR-03 (K-05) — Dilengkapi pemeriksaan anti-bentrok jadwal pelatih (cekBentrok).'}</p>
+          </div>
+        </div>
+        ${form}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kelas</th><th>Hari & Waktu</th><th>Pelatih</th><th>Kuota</th><th>Prediksi Okupansi</th></tr></thead>
+            <tbody>
+              ${state.jadwal.map(j => {
+                const col = j.predPct >= 95 ? 'var(--danger)' : j.predPct >= 75 ? 'var(--warning)' : 'var(--success)';
+                return `<tr>
+                  <td style="font-weight:700">${esc(j.kelas)}</td>
+                  <td>${j.hari}, ${j.mulai}–${j.selesai}</td>
+                  <td>${esc(j.pelatih)}</td>
+                  <td class="tabular">${j.kuota} peserta</td>
+                  <td><span class="tabular" style="font-weight:700;color:${col}">${j.predPct}%</span></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderMedia() {
+      const canManage = state.session.role === 'admin' || state.session.role === 'pelatih';
+      const cards = state.media.map(md => `
+        <div class="media-card">
+          <div class="media-thumb ${md.jenis === 'gambar' ? 'photo' : ''}">
+            ${md.jenis === 'video' ? ICONS.play : ICONS.image}
+            <span>${md.jenis === 'video' ? 'Video Panduan ' + (md.durasi || 'Demo') : 'Foto Fasilitas'}</span>
+          </div>
+          <div class="media-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div style="font-weight:700;font-size:14px">${esc(md.judul)}</div>
+              ${statusPill(md.status)}
+            </div>
+            <div style="font-size:12px;color:var(--muted)">${esc(md.fasilitas)} · ${md.jenis.toUpperCase()} · ${md.ukuran}</div>
+            <div style="font-size:11.5px;color:var(--muted)">Diunggah ${md.waktu}</div>
+            <div style="display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" onclick="previewMedia(${md.id})">Pratinjau</button>
+              ${canManage && md.status === 'Tervalidasi' ? `<button class="btn btn-sm btn-primary" onclick="setMediaStatus(${md.id},'Dipublikasikan')">Publikasikan</button>` : ''}
+              ${state.session.role === 'admin' && md.status !== 'Ditolak' ? `<button class="btn btn-sm btn-danger-outline" onclick="setMediaStatus(${md.id},'Ditolak')">Tolak</button>` : ''}
+            </div>
+          </div>
+        </div>`).join('');
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Multimedia & Fasilitas</span></div>
+            <h1 class="page-title">${canManage ? 'Kelola Konten Multimedia & Fasilitas' : 'Fasilitas & Video Panduan'}</h1>
+            <p class="page-subtitle">UC-05 / UC-07 — Integrasi gambar/video dengan alur status Diunggah → Tervalidasi → Dipublikasikan.</p>
+          </div>
+          ${canManage ? `<button class="btn btn-primary" onclick="showUploadMediaModal()">${ICONS.plus} Unggah Konten</button>` : ''}
+        </div>
+        <div class="media-grid">${cards}</div>`;
+    }
+
+    function renderMemberHome() {
+      const me = state.anggota[0];
+      return `
+        <div class="page-head">
+          <div>
+            <div class="breadcrumb"><span>Sistem Gym</span><span>/</span><span style="color:var(--text);font-weight:600">Keanggotaan Saya</span></div>
+            <h1 class="page-title">Halo, ${esc(me.nama)}</h1>
+            <p class="page-subtitle">UC-07 / FR-07 — Ringkasan keanggotaan aktif, konsistensi latihan, dan kondisi fasilitas gym.</p>
+          </div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="kpi-card"><div class="kpi-label">Paket Aktif</div><div class="kpi-val" style="font-size:21px;color:var(--primary)">${esc(me.paket)}</div><div>${statusPill(me.status)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Sisa Masa Aktif</div><div class="kpi-val tabular">${me.daysLeft} hari</div><div class="kpi-sub">Daftar ${me.daftar}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Kunjungan Bulan Ini</div><div class="kpi-val tabular" style="color:var(--success)">${me.visits}x</div><div class="kpi-sub">Konsistensi sangat baik</div></div>
+        </div>
+        <div class="card card-pad">
+          <h2 class="card-title" style="margin-bottom:14px">Status Fasilitas Gym</h2>
+          <div class="occ-grid">
+            ${state.fasilitas.map(f => `<div class="occ-card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">${esc(f.nama)}</span>${statusPill(f.kondisi)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(f.deskripsi)}</div></div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderMain() {
+      switch (state.activePage) {
+        case 'prediksi':       return renderPrediksi();
+        case 'laporan':        return renderLaporan();
+        case 'anggota':
+        case 'info-anggota':   return renderAnggota();
+        case 'pelatih':        return renderPelatih();
+        case 'jadwal':         return renderJadwal(false);
+        case 'jadwal-view':    return renderJadwal(true);
+        case 'media':
+        case 'fasilitas-view': return renderMedia();
+        case 'info-saya':      return renderMemberHome();
+        default:               return renderPrediksi();
+      }
+    }
+
+    // =========================================================
+    // SHELL RENDER
+    // =========================================================
+    function render() {
+      const app = document.getElementById('app');
+      const act = document.activeElement;
+      const focusInfo = (act && act.id && (act.tagName === 'INPUT' || act.tagName === 'TEXTAREA') && act.type !== 'range')
+        ? { id: act.id, start: act.selectionStart, end: act.selectionEnd } : null;
+
+      if (!state.session) { app.innerHTML = renderLogin(); return; }
+      const nav = getNavItems(state.session.role);
+      const navHtml = nav.map(n => `
+        <button class="nav-item ${state.activePage === n.id ? 'active' : ''}" onclick="navigate('${n.id}')">
+          <span class="nav-item-main">${ICONS[n.icon]}<span>${n.label}</span></span>
+          <span class="nav-badge ${n.isNew ? 'new' : ''}">${n.badge}</span>
+        </button>`).join('');
+
+      app.innerHTML = `
+        <div class="app-shell">
+          <header class="topbar">
+            <div class="topbar-left">
+              <button class="topbar-btn menu-toggle" aria-label="Menu" onclick="state.mobileNavOpen=!state.mobileNavOpen;render()">${ICONS.menu}</button>
+              <div class="brand-mark">SG</div>
+              <div class="brand-text">
+                <span class="brand-name">Sistem Gym</span>
+                <span class="brand-sub">| ${state.activePage === 'prediksi' ? 'Prediksi & Forecasting (UC-08)' : 'Manajemen & Kolaborasi'}</span>
+              </div>
+            </div>
+            <div class="topbar-right">
+              <select class="topbar-select desktop-only" aria-label="Ganti peran demo" onchange="loginAs(this.value)">
+                <option value="manajer" ${state.session.role === 'manajer' ? 'selected' : ''}>Peran: Manajer</option>
+                <option value="admin" ${state.session.role === 'admin' ? 'selected' : ''}>Peran: Admin</option>
+                <option value="pelatih" ${state.session.role === 'pelatih' ? 'selected' : ''}>Peran: Pelatih</option>
+                <option value="anggota" ${state.session.role === 'anggota' ? 'selected' : ''}>Peran: Anggota</option>
+              </select>
+              <button class="topbar-btn" aria-label="Ganti tema" onclick="toggleTheme()">${state.theme === 'dark' ? ICONS.sun : ICONS.moon}<span class="btn-label">${state.theme === 'dark' ? 'Terang' : 'Gelap'}</span></button>
+              <button class="topbar-btn" onclick="resetDemo()">${ICONS.refresh}<span class="btn-label">Reset</span></button>
+              <button class="topbar-btn" onclick="logout()">${ICONS.logout}<span class="btn-label">Keluar</span></button>
+            </div>
+          </header>
+
+          <div class="workspace">
+            <div class="sidebar-backdrop ${state.mobileNavOpen ? 'open' : ''}" onclick="state.mobileNavOpen=false;render()"></div>
+            <aside class="sidebar ${state.mobileNavOpen ? 'open' : ''}">
+              <div>
+                <div class="nav-group-label">Menu ${state.session.role}</div>
+                <nav class="nav-list">${navHtml}</nav>
+                <div class="sidebar-mobile-role">
+                  <div class="nav-group-label">Ganti Peran Demo</div>
+                  <select class="select" onchange="loginAs(this.value)">
+                    <option value="manajer" ${state.session.role === 'manajer' ? 'selected' : ''}>Manajer</option>
+                    <option value="admin" ${state.session.role === 'admin' ? 'selected' : ''}>Admin</option>
+                    <option value="pelatih" ${state.session.role === 'pelatih' ? 'selected' : ''}>Pelatih</option>
+                    <option value="anggota" ${state.session.role === 'anggota' ? 'selected' : ''}>Anggota</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sidebar-card">
+                <div class="avatar-row">
+                  <div class="avatar">${state.session.initials}</div>
+                  <div style="min-width:0">
+                    <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(state.session.label)}</div>
+                    <div style="font-size:11.5px;color:var(--muted)">Akses: ${state.session.role.toUpperCase()}</div>
+                  </div>
+                </div>
+                <div class="sidebar-meta">DPSI Kelompok 9 · Telkom Univ<br/>Modul K-01 s/d K-09 (Prediksi)</div>
+              </div>
+            </aside>
+            <main class="main">${renderMain()}</main>
+          </div>
+        </div>`;
+
+      if (focusInfo) {
+        const el = document.getElementById(focusInfo.id);
+        if (el) {
+          el.focus();
+          if (typeof focusInfo.start === 'number' && el.setSelectionRange) el.setSelectionRange(focusInfo.start, focusInfo.end);
+        }
+      }
+    }
+
+    // =========================================================
+    // LIVE NO-JITTER UPDATERS & ACTIONS
+    // =========================================================
+    function onPromoSlide(val) {
+      state.promoBoostPct = Number(val);
+      const r = document.getElementById('promo-readout');
+      if (r) r.textContent = (state.promoBoostPct >= 0 ? '+' : '') + state.promoBoostPct + '%';
+      const inner = buildForecastTabInner();
+      const cw = document.getElementById('fc-chart-wrap');
+      const tb = document.getElementById('fc-table-body');
+      const kp = document.getElementById('pred-kpis');
+      if (cw) cw.innerHTML = inner.svg;
+      if (tb) tb.innerHTML = inner.rows;
+      if (kp) kp.innerHTML = renderPrediksiKPIs();
+    }
+
+    function onSimSlide(key, val) {
+      state.sim[key] = key === 'paket' ? val : Number(val);
+      const lv = document.getElementById('sim-visits-val');
+      const ld = document.getElementById('sim-days-val');
+      const lt = document.getElementById('sim-tenure-val');
+      if (lv) lv.textContent = state.sim.visits + 'x / bulan';
+      if (ld) ld.textContent = state.sim.daysLeft + ' hari';
+      if (lt) lt.textContent = state.sim.tenureMonths + ' bulan';
+      const box = document.getElementById('sim-result-box');
+      if (box) box.innerHTML = buildSimResultInner(computeSimChurn());
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      try { localStorage.setItem('sg_theme', state.theme); } catch {}
+      render();
+    }
+
+    function navigate(page) { state.activePage = page; state.mobileNavOpen = false; hideTip(); render(); }
+    function loginAs(role) {
+      const u = state.users[role] || state.users.manajer;
+      state.session = { role: u.role, name: u.name, label: u.label, initials: u.initials };
+      state.activePage = getNavItems(u.role)[0].id;
+      state.mobileNavOpen = false;
+      toast(`Selamat datang, ${u.label}!`, 'success');
+      render();
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim().toLowerCase();
+      const p = document.getElementById('login-pass').value;
+      const found = Object.values(state.users).find(x => x.user === u && x.pass === p);
+      if (!found) { toast('Username atau kata sandi salah (pass: 123).', 'error'); return; }
+      loginAs(found.role);
+    }
+    function logout() { state.session = null; hideTip(); toast('Anda telah keluar dari sistem.', 'info'); render(); }
+    function resetDemo() {
+      const keepTheme = state.theme;
+      state = structuredClone(INITIAL_STATE);
+      state.theme = keepTheme;
+      toast('Data demo dikembalikan ke awal.', 'info');
+      render();
+    }
+
+    function setPredTab(t) { state.predTab = t; hideTip(); render(); }
+    function setForecastModel(m) { state.forecastModel = m; toast(`Model diubah ke ${MODEL_META[m].name}`, 'info'); render(); }
+    function setHorizon(h) { state.forecastHorizon = h; render(); }
+    function setChurnSearch(v) { state.churnSearch = v; render(); }
+    function setChurnFilter(v) { state.churnFilter = v; render(); }
+    function setOkupansiWindow(v) { state.okupansiWindow = v; render(); }
+
+    function sendPromo(id) {
+      const a = state.anggota.find(x => x.id === id);
+      if (!a) return;
+      if (!state.contactedIds.includes(id)) state.contactedIds.push(id);
+      toast(`Promo retensi dikirim ke ${a.nama}!`, 'success');
+      render();
+    }
+
+    function showChurnDetail(id) {
+      const a = state.anggota.find(x => x.id === id);
+      if (!a) return;
+      const maxH = Math.max(4, ...a.hist6w);
+      const bars = a.hist6w.map((v, i) => `
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="height:68px;width:100%;display:flex;align-items:flex-end">
+            <div style="width:100%;height:${Math.max(4, (v / maxH) * 68)}px;background:${v >= 3 ? 'var(--success)' : v >= 1 ? 'var(--warning)' : 'var(--border)'};border-radius:4px"></div>
+          </div>
+          <span style="font-size:11px;color:var(--muted)">M-${6 - i}</span>
+        </div>`).join('');
+      const done = state.contactedIds.includes(a.id);
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 class="card-title">${esc(a.nama)} (#${a.id})</h2>
+            <p class="card-desc">${esc(a.paket)} · ${esc(a.telepon)}</p>
+          </div>
+          <button class="modal-close" aria-label="Tutup" onclick="closeModal()">${ICONS.x}</button>
+        </div>
+        <div style="display:flex;justify-content:center;padding:6px 0">${gaugeSVG(a.churnBase, a.churnBase >= 65 ? 'var(--danger)' : a.churnBase >= 35 ? 'var(--warning)' : 'var(--success)')}</div>
+        <div style="padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:3px">Faktor Risiko Utama</div>
+          <div style="font-size:13px;color:var(--muted)">${esc(a.faktor)}</div>
+        </div>
+        <div style="margin-bottom:10px;font-size:12px;font-weight:700;color:var(--muted)">Tren Kehadiran 6 Minggu Terakhir</div>
+        <div style="display:flex;gap:8px;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border)">${bars}</div>
+        <div class="modal-foot">
+          <button class="btn" onclick="closeModal()">Tutup</button>
+          ${done ? `<span class="pill pill-success">${ICONS.check} Promo Sudah Terkirim</span>` : `<button class="btn btn-primary" onclick="sendPromo(${a.id});closeModal()">Kirim Voucher Retensi 15%</button>`}
+        </div>`);
+    }
+
+    function changeStatus(id, st) {
+      const a = state.anggota.find(x => x.id === id);
+      if (!a) return;
+      a.status = st;
+      if (st === 'Aktif') { a.daysLeft = Math.max(a.daysLeft, 30); a.churnBase = Math.min(a.churnBase, 26); }
+      toast(`Status ${a.nama} diubah menjadi ${st}.`, 'success');
+      render();
+    }
+
+    function confirmDeleteAnggota(id) {
+      const a = state.anggota.find(x => x.id === id);
+      if (!a) return;
+      openModal(`
+        <div class="modal-head"><h2 class="card-title">Hapus Data Anggota?</h2><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <p style="font-size:13px;color:var(--muted);margin:0">Anda yakin ingin menghapus <strong>${esc(a.nama)}</strong>${a.status === 'Aktif' ? ' (status masih <strong>Aktif</strong>)' : ''}?</p>
+        <div class="modal-foot">
+          <button class="btn" onclick="closeModal()">Batal</button>
+          <button class="btn btn-danger-outline" onclick="state.anggota=state.anggota.filter(x=>x.id!==${id});closeModal();toast('Data anggota dihapus.','info');render()">Ya, Hapus</button>
+        </div>`);
+    }
+
+    function showAddAnggotaModal() {
+      openModal(`
+        <div class="modal-head"><h2 class="card-title">Tambah Anggota Baru (UC-02)</h2><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <form onsubmit="handleAddAnggota(event)" style="display:flex;flex-direction:column;gap:12px">
+          <div><label class="field-label">Nama Lengkap</label><input id="a-nama" class="input" required placeholder="Nama anggota" /></div>
+          <div><label class="field-label">No. Telepon</label><input id="a-telp" class="input" required placeholder="0813-xxxx-xxxx" /></div>
+          <div><label class="field-label">Pilih Paket</label><select id="a-paket" class="select">${state.paket.map(p => `<option>${esc(p.nama)}</option>`).join('')}</select></div>
+          <div class="modal-foot"><button type="button" class="btn" onclick="closeModal()">Batal</button><button type="submit" class="btn btn-primary">Simpan Anggota</button></div>
+        </form>`);
+    }
+    function handleAddAnggota(e) {
+      e.preventDefault();
+      state.anggota.unshift({
+        id: Math.max(...state.anggota.map(a => a.id)) + 1,
+        nama: document.getElementById('a-nama').value.trim(),
+        telepon: document.getElementById('a-telp').value.trim(),
+        paket: document.getElementById('a-paket').value,
+        daftar: '2026-12-28', status: 'Menunggu Aktivasi',
+        visits: 0, daysLeft: 30, tenure: 1, churnBase: 42,
+        faktor: 'Anggota baru, menunggu verifikasi awal', hist6w: [0,0,0,0,0,0]
+      });
+      closeModal(); toast('Anggota baru berhasil ditambahkan.', 'success'); render();
+    }
+
+    function showAddPelatihModal() {
+      openModal(`
+        <div class="modal-head"><h2 class="card-title">Tambah Pelatih Baru (UC-03)</h2><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <form onsubmit="handleAddPelatih(event)" style="display:flex;flex-direction:column;gap:12px">
+          <div><label class="field-label">Nama Pelatih</label><input id="p-nama" class="input" required placeholder="Coach ..." /></div>
+          <div><label class="field-label">Spesialisasi</label><input id="p-spec" class="input" required placeholder="mis. Functional Training" /></div>
+          <div><label class="field-label">No. Telepon</label><input id="p-telp" class="input" required placeholder="0812-xxxx-xxxx" /></div>
+          <div class="modal-foot"><button type="button" class="btn" onclick="closeModal()">Batal</button><button type="submit" class="btn btn-primary">Simpan Pelatih</button></div>
+        </form>`);
+    }
+    function handleAddPelatih(e) {
+      e.preventDefault();
+      state.pelatih.push({ id: Math.max(...state.pelatih.map(x => x.id)) + 1, nama: document.getElementById('p-nama').value.trim(), spesialisasi: document.getElementById('p-spec').value.trim(), telepon: document.getElementById('p-telp').value.trim() });
+      closeModal(); toast('Pelatih baru ditambahkan.', 'success'); render();
+    }
+    function deletePelatih(id) {
+      const p = state.pelatih.find(x => x.id === id);
+      if (!p) return;
+      if (state.jadwal.some(j => j.pelatih === p.nama)) {
+        toast(`Tidak dapat menghapus ${p.nama}: masih dipakai di jadwal latihan!`, 'error');
+        return;
+      }
+      state.pelatih = state.pelatih.filter(x => x.id !== id);
+      toast('Data pelatih dihapus.', 'info'); render();
+    }
+
+    function handleAddJadwal(e) {
+      e.preventDefault();
+      const kelas = document.getElementById('j-kelas').value.trim();
+      const hari = document.getElementById('j-hari').value;
+      const pelatih = document.getElementById('j-pelatih').value;
+      const mulai = document.getElementById('j-mulai').value;
+      const selesai = document.getElementById('j-selesai').value;
+      const kuota = Number(document.getElementById('j-kuota').value);
+      if (selesai <= mulai) { toast('Jam selesai harus lebih akhir dari jam mulai.', 'error'); return; }
+      const bentrok = state.jadwal.find(j => j.hari === hari && j.pelatih === pelatih && mulai < j.selesai && selesai > j.mulai);
+      if (bentrok) { toast(`Bentrok dengan ${bentrok.kelas} (${bentrok.mulai}–${bentrok.selesai})!`, 'error'); return; }
+      state.jadwal.push({ id: state.jadwal.length + 1, kelas, hari, mulai, selesai, pelatih, kuota, avgFill: Math.round(kuota * 0.72), predPct: 78 });
+      toast(`Jadwal ${kelas} berhasil disimpan.`, 'success'); render();
+    }
+
+    function showUploadMediaModal() {
+      openModal(`
+        <div class="modal-head"><h2 class="card-title">Unggah Konten Multimedia (UC-05)</h2><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <form onsubmit="handleUploadMedia(event)" style="display:flex;flex-direction:column;gap:12px">
+          <div><label class="field-label">Judul Konten</label><input id="m-judul" class="input" required placeholder="mis. Tutorial Deadlift Aman" /></div>
+          <div class="form-grid">
+            <div><label class="field-label">Fasilitas Terkait</label><select id="m-fas" class="select">${state.fasilitas.map(f => `<option>${esc(f.nama)}</option>`).join('')}</select></div>
+            <div><label class="field-label">Jenis Media</label><select id="m-jenis" class="select"><option value="video">Video (MP4)</option><option value="gambar">Gambar (JPG/PNG)</option></select></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">Catatan validasi: ukuran berkas maks. 50 MB (demo menyimpan metadata).</div>
+          <div class="modal-foot"><button type="button" class="btn" onclick="closeModal()">Batal</button><button type="submit" class="btn btn-primary">Unggah Konten</button></div>
+        </form>`);
+    }
+    function handleUploadMedia(e) {
+      e.preventDefault();
+      const jenis = document.getElementById('m-jenis').value;
+      state.media.unshift({
+        id: Math.max(...state.media.map(m => m.id)) + 1,
+        judul: document.getElementById('m-judul').value.trim(),
+        jenis, fasilitas: document.getElementById('m-fas').value,
+        ukuran: jenis === 'video' ? '12.4 MB' : '480 KB',
+        status: 'Tervalidasi', waktu: '2026-12-28 20:30', durasi: jenis === 'video' ? '03:45' : ''
+      });
+      closeModal(); toast('Konten berhasil diunggah & tervalidasi.', 'success'); render();
+    }
+    function setMediaStatus(id, st) {
+      const m = state.media.find(x => x.id === id);
+      if (m) { m.status = st; toast(`Status konten diubah menjadi ${st}.`, 'info'); render(); }
+    }
+    function previewMedia(id) {
+      const m = state.media.find(x => x.id === id);
+      if (!m) return;
+      openModal(`
+        <div class="modal-head"><div><h2 class="card-title">${esc(m.judul)}</h2><p class="card-desc">${esc(m.fasilitas)} · ${m.jenis.toUpperCase()} · ${m.ukuran}</p></div><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <div class="media-thumb ${m.jenis === 'gambar' ? 'photo' : ''}" style="height:220px;border-radius:12px;flex-direction:column">
+          ${m.jenis === 'video' ? ICONS.play : ICONS.image}
+          <span>${m.jenis === 'video' ? 'Pratinjau Pemutar Video HTML5 (Demo · ' + (m.durasi || '03:00') + ')' : 'Pratinjau Gambar Fasilitas (Demo CDN)'}</span>
+        </div>
+        <div class="modal-foot"><button class="btn btn-primary" onclick="closeModal()">Tutup Pratinjau</button></div>`);
+    }
+
+    function showExportModal() {
+      const m = MODEL_META[state.forecastModel];
+      const fc = computeForecast();
+      const text = `RINGKASAN PREDIKSI SISTEM GYM (UC-08 / K-09)\nModel: ${m.name} (MAPE ${m.mape}, R2 ${m.r2})\nAsumsi Dampak Promo: ${state.promoBoostPct >= 0 ? '+' : ''}${state.promoBoostPct}%\n\nForecast Anggota Aktif:\n` +
+        fc.map(p => `- ${p.label}: ${p.value} anggota (CI 95%: ${p.lower}-${p.upper}, +${p.momPct}%)`).join('\n');
+      openModal(`
+        <div class="modal-head"><div><h2 class="card-title">Ringkasan Prediksi Siap Salin</h2><p class="card-desc">Salin ringkasan ini untuk laporan atau kolom Online text LMS.</p></div><button class="modal-close" onclick="closeModal()">${ICONS.x}</button></div>
+        <textarea id="export-ta" class="textarea mono" rows="9" readonly>${esc(text)}</textarea>
+        <div class="modal-foot"><button class="btn" onclick="closeModal()">Tutup</button><button class="btn btn-primary" onclick="copyExport()">Salin Teks</button></div>`);
+    }
+    function copyExport() {
+      const ta = document.getElementById('export-ta');
+      if (!ta) return;
+      ta.select();
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(ta.value).then(() => toast('Ringkasan disalin ke clipboard!', 'success')).catch(() => { document.execCommand('copy'); toast('Ringkasan disalin!', 'success'); });
+      else { document.execCommand('copy'); toast('Ringkasan disalin!', 'success'); }
+    }
+
+    render();
+  </script>
+</body>
+</html>
